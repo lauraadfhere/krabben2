@@ -1,0 +1,443 @@
+/* Product / book detail scaffolding omitted from the Tailwind-era slice */
+
+.page-width {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+  padding-inline: clamp(0.75rem, 3vw, 1.5rem);
+}
+
+.book-preview-page {
+  padding-block: 1.25rem 3rem;
+}
+
+.book-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+  font-size: 0.82rem;
+  color: #5d5a52;
+}
+
+.book-breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.book-breadcrumbs li + li::before {
+  content: "/";
+  margin-inline-end: 0.35rem;
+  color: #9a968b;
+}
+
+.book-breadcrumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.book-breadcrumbs a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.book-preview-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 4vw, 2.75rem);
+  row-gap: 1.5rem;
+  align-items: start;
+}
+
+.book-preview-gallery {
+  position: sticky;
+  top: calc(4.85rem + 0.5rem);
+}
+
+.book-preview-cover {
+  max-width: 20rem;
+}
+
+.book-preview-cover img,
+.book-preview-cover button img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.book-preview-format {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6b675c;
+}
+
+.book-preview-content h1 {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-archivo-black), var(--font-geist-sans), sans-serif;
+  font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.book-preview-author {
+  margin-top: 0.35rem;
+  color: #5d5a52;
+  font-size: 0.9rem;
+}
+
+.book-preview-tabs {
+  margin-top: 1.1rem;
+  border-radius: 0;
+}
+
+.book-rich-description,
+.book-aplus-content {
+  color: #3d3a33;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.book-rich-description p,
+.book-aplus-content p {
+  margin: 0 0 0.85rem;
+}
+
+.book-rich-description ul,
+.book-rich-description ol,
+.book-aplus-content ul,
+.book-aplus-content ol {
+  margin: 0 0 0.85rem;
+  padding-inline-start: 1.35rem;
+}
+
+.book-rich-description li + li,
+.book-aplus-content li + li {
+  margin-top: 0.35rem;
+}
+
+.book-rich-description h2,
+.book-rich-description h3,
+.book-aplus-content h2,
+.book-aplus-content h3 {
+  margin: 1.25rem 0 0.55rem;
+  font-size: 1.02rem;
+  font-weight: 750;
+  color: var(--ink);
+}
+
+.book-preview-section > h2 {
+  margin: 0 0 0.85rem;
+  font-size: 1.05rem;
+  font-weight: 750;
+}
+
+/* Flat Krabben surfaces on the product page (no pills on purchase chrome). */
+.book-preview-page .provider-box,
+.book-preview-page .provider-button,
+.book-preview-page .provider-box > h2 {
+  border-radius: 0;
+}
+
+.book-preview-facts {
+  display: grid;
+  gap: 0.65rem;
+  font-size: 0.88rem;
+}
+
+.book-preview-facts dt {
+  font-weight: 700;
+  color: #3d3a33;
+}
+
+.book-preview-facts dd {
+  margin: 0;
+  color: #5d5a52;
+}
+
+@media (max-width: 900px) {
+  .book-preview-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .book-preview-gallery {
+    position: static;
+    max-width: 16rem;
+  }
+}
+
+.book-aplus-section {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.book-aplus-title {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+  font-weight: 750;
+  color: var(--ink);
+}
+
+/* Store catalog (interior) */
+.catalog-store-page .catalog-store-filters {
+  margin-bottom: 1.75rem;
+}
+
+.catalog-store-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.catalog-empty-hint {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.policy-draft-notice {
+  max-width: 48rem;
+  margin: -0.5rem 0 1.25rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #e6d37a;
+  background: #fffbe6;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #5c5638;
+}
+
+/* A+ publisher modules on the storefront */
+.book-aplus-content .aplus-hero {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--soft);
+  border: 1px solid var(--soft-line);
+}
+
+.book-aplus-content .aplus-hero h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.8vw, 1.65rem);
+  line-height: 1.2;
+}
+
+.book-aplus-content .aplus-split {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+  margin-block: 1.75rem;
+}
+
+@media (min-width: 720px) {
+  .book-aplus-content .aplus-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .book-aplus-content .aplus-split-flip > :first-child {
+    order: 2;
+  }
+}
+
+.book-aplus-content .aplus-split figure,
+.book-aplus-content .aplus-hero figure,
+.book-aplus-content .aplus-gallery figure {
+  margin: 0;
+}
+
+.book-aplus-content .aplus-split img,
+.book-aplus-content .aplus-hero img,
+.book-aplus-content .aplus-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.book-aplus-content figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.book-aplus-content .aplus-img-hint {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.book-aplus-content .aplus-img-placeholder {
+  margin: 0;
+  overflow: hidden;
+  border: 2px dashed #cfc9b8;
+  border-radius: 4px;
+  background: #f7f6f2;
+}
+
+.book-aplus-content .aplus-img-placeholder img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.book-aplus-content .aplus-cols {
+  display: grid;
+  gap: 1rem;
+  margin-block: 1.75rem;
+}
+
+@media (min-width: 640px) {
+  .book-aplus-content .aplus-cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.book-aplus-content .aplus-col {
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.book-aplus-content .aplus-col h4 {
+  margin: 0 0 0.45rem;
+  font-size: 0.95rem;
+}
+
+.book-aplus-content .aplus-quote {
+  margin: 1.75rem 0;
+  padding: 1.25rem 1.5rem;
+  border-inline-start: 4px solid var(--yellow);
+  background: var(--soft);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.book-aplus-content .aplus-quote cite {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 0.88rem;
+  font-style: normal;
+  color: var(--muted);
+}
+
+.book-aplus-content .aplus-table {
+  width: 100%;
+  margin-block: 1.75rem;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.book-aplus-content .aplus-table th,
+.book-aplus-content .aplus-table td {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  text-align: start;
+}
+
+.book-aplus-content .aplus-table thead th {
+  background: var(--soft);
+  font-weight: 700;
+}
+
+.book-aplus-content .aplus-banner {
+  margin-block: 1.75rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.book-aplus-content .aplus-banner h2 {
+  margin: 0 0 0.65rem;
+  color: inherit;
+}
+
+.book-aplus-content .aplus-banner p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.book-aplus-content .aplus-gallery {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 1.75rem;
+}
+
+@media (min-width: 640px) {
+  .book-aplus-content .aplus-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.book-aplus-content .aplus-steps ol {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.book-aplus-content .aplus-steps li {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.book-aplus-content .aplus-steps li strong {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.book-aplus-content .aplus-perfect ul {
+  margin: 0.75rem 0 0;
+}
+
+.book-aplus-content .aplus-faq {
+  margin-block: 1.75rem;
+}
+
+.book-aplus-content .aplus-faq-item {
+  border-bottom: 1px solid var(--line);
+  padding-block: 0.65rem;
+}
+
+.book-aplus-content .aplus-faq-item summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.book-aplus-content .aplus-callout {
+  margin-block: 1.75rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid #e6d37a;
+  background: #fffbe6;
+}
+
+.book-aplus-content .aplus-callout h4 {
+  margin: 0 0 0.4rem;
+}
+
+.book-aplus-content .aplus-cta {
+  margin-block: 1.75rem;
+  text-align: center;
+}
+
+.book-aplus-content .aplus-cta a {
+  display: inline-block;
+  padding: 0.65rem 1.35rem;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 750;
+  text-decoration: none;
+  box-shadow: var(--shadow-soft);
+}
+
+.book-aplus-content .aplus-cta a:hover {
+  text-decoration: underline;
+}

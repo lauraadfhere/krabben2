@@ -1,0 +1,70 @@
+/* 12-bar iOS-style activity indicator */
+
+.loader-ios {
+  --loader-size: 40px;
+  position: relative;
+  display: inline-block;
+  width: var(--loader-size);
+  height: var(--loader-size);
+  color: var(--brand-ink, #1a1a1a);
+}
+
+.loader-ios__bar {
+  position: absolute;
+  top: 7%;
+  left: 50%;
+  width: calc(var(--loader-size) * 0.09);
+  height: calc(var(--loader-size) * 0.27);
+  margin-left: calc(var(--loader-size) * -0.045);
+  border-radius: 999px;
+  background: currentColor;
+  transform-origin: 50% 165%;
+  transform: rotate(calc(var(--bar-index) * 30deg));
+  opacity: 0.18;
+  animation: loader-ios-chase 1s steps(12) infinite;
+  animation-delay: calc(var(--bar-index) * -1s / 12);
+}
+
+@keyframes loader-ios-chase {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.18;
+  }
+}
+
+.loader-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  min-height: 6rem;
+  padding: 2rem;
+}
+
+.loader-overlay--page {
+  min-height: min(68vh, 32rem);
+}
+
+.loader-overlay__label {
+  margin: 0;
+  color: #6b675c;
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+/* Legacy alias if any markup still uses loader-ring */
+.loader-ring {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-ios__bar {
+    animation-duration: 1.6s;
+  }
+}

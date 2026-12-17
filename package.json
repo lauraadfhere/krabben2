@@ -1,0 +1,43 @@
+{
+  "name": "krabben.co.uk",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "appwrite:setup": "node --env-file=.env.local scripts/setup-appwrite.mjs",
+    "import:umpt": "node --env-file=.env.local scripts/import-umpt.mjs",
+    "appwrite:grant-admin": "node --env-file=.env.local scripts/grant-store-admin.mjs",
+    "appwrite:seed-catalog": "node --env-file=.env.local scripts/seed-catalog.mjs",
+    "import:brain-memory": "node --env-file=.env.local scripts/import-brain-memory-book.mjs",
+    "import:learning-coding-practice": "node --env-file=.env.local scripts/import-learning-coding-practice-book.mjs",
+    "import:black-marble-notebook": "node --env-file=.env.local scripts/import-black-marble-notebook.mjs",
+    "email:test": "node --env-file=.env.local scripts/send-test-emails.mjs",
+    "appwrite:publish-catalog": "node --env-file=.env.local scripts/publish-source-catalog.mjs",
+    "sync:booksonline-epubs": "node --env-file=.env.local scripts/sync-booksonline-epubs.mjs"
+  },
+  "dependencies": {
+    "cloudinary": "^2.11.0",
+    "epubjs": "^0.3.93",
+    "next": "16.4.6",
+    "next-intl": "^4.16.2",
+    "node-appwrite": "^32.6.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanitize-html": "^2.18.2",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/sanitize-html": "^2.16.2",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
